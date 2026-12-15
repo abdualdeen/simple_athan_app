@@ -521,22 +521,30 @@ class PrayerTimesController extends ChangeNotifier {
     settings: _settings,
   );
 
+  /// Re-reads the clock and drops the cached day when the next prayer has
+  /// passed, so the countdown and highlighted prayer roll over immediately.
+  void refreshClock() {
+    if (_disposed) return;
+    final DateTime next = _clock();
+    final PrayerDay? currentDay = _day;
+    final bool dateChanged =
+        next.year != _now.year ||
+        next.month != _now.month ||
+        next.day != _now.day;
+    final bool prayerPassed =
+        currentDay != null && !next.isBefore(currentDay.next.time);
+    _now = next;
+    if (dateChanged || prayerPassed) {
+      _day = null;
+      if (dateChanged) unawaited(syncNotifications());
+    }
+    _notify();
+  }
+
   void _startTicker() {
     if (_disposed) return;
     _ticker?.cancel();
-    _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
-      final DateTime next = _clock();
-      final bool dateChanged =
-          next.year != _now.year ||
-          next.month != _now.month ||
-          next.day != _now.day;
-      _now = next;
-      if (dateChanged) {
-        _day = null;
-        unawaited(syncNotifications());
-      }
-      _notify();
-    });
+    _ticker = Timer.periodic(const Duration(seconds: 1), (_) => refreshClock());
   }
 
   void _notify() {

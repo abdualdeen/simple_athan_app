@@ -44,6 +44,7 @@ import 'package:athan_app/services/settings_store.dart';
 import 'package:athan_app/services/sound_preview_service.dart';
 import 'package:athan_app/theme/app_theme.dart';
 import 'package:athan_app/utils/qibla.dart';
+import 'package:athan_app/widgets/next_prayer_card.dart';
 import 'package:athan_app/widgets/prayer_list.dart';
 
 const AppLocation _london = AppLocation(
@@ -365,6 +366,57 @@ void main() {
 
     await tester.pumpWidget(const SizedBox());
     controller.dispose();
+  });
+
+  testWidgets('the next prayer rolls over when its countdown reaches zero', (
+    WidgetTester tester,
+  ) async {
+    const PrayerTimesService service = PrayerTimesService();
+    final PrayerSchedule schedule = service.scheduleFor(
+      date: DateTime(2026, 11, 1),
+      location: _london,
+      settings: const PrayerSettings(),
+    );
+    final PrayerTime dhuhr = schedule.prayers.firstWhere(
+      (PrayerTime prayer) => prayer.id == PrayerId.dhuhr,
+    );
+
+    DateTime now = dhuhr.time.subtract(const Duration(seconds: 2));
+    final _InMemorySettingsStore store = _InMemorySettingsStore()
+      ..onboardingComplete = true;
+    final PrayerTimesController controller = PrayerTimesController(
+      locationService: const _FakeLocationService(_london),
+      settingsStore: store,
+      notificationService: _FakeNotificationService(),
+      clock: () => now,
+    );
+    final ThemeController themeController = ThemeController(
+      settingsStore: store,
+    );
+    await controller.initialize();
+    await themeController.initialize();
+
+    await tester.pumpWidget(
+      AthanApp(controller: controller, themeController: themeController),
+    );
+    await tester.pump();
+
+    NextPrayerCard card = tester.widget<NextPrayerCard>(
+      find.byType(NextPrayerCard),
+    );
+    expect(card.day.next.id, PrayerId.dhuhr);
+
+    // Move the clock past Dhuhr and let the one-second ticker run.
+    now = dhuhr.time.add(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
+
+    card = tester.widget<NextPrayerCard>(find.byType(NextPrayerCard));
+    expect(card.day.next.id, PrayerId.asr);
+    expect(card.day.previous.id, PrayerId.dhuhr);
+
+    await tester.pumpWidget(const SizedBox());
+    controller.dispose();
+    themeController.dispose();
   });
 
   testWidgets('drawer opens settings and changes the Asr madhab', (
