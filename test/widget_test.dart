@@ -1238,6 +1238,12 @@ void main() {
     await tester.tap(find.text('Night Sky'));
     await tester.pump();
     await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+
+    // Qibla step: the menu button and drawer are shown visually.
+    expect(find.text('Find the Qibla'), findsOneWidget);
+    expect(find.text('Qibla Direction'), findsOneWidget);
+    await tester.tap(find.text('Start using Athan'));
     // The home screen shows the night sky scene, which animates forever, so
     // pumpAndSettle must not be used past this point.
     await tester.pump();
@@ -1313,6 +1319,11 @@ void main() {
     expect(store.autoTheme, isTrue);
 
     await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+
+    // Qibla step.
+    expect(find.text('Find the Qibla'), findsOneWidget);
+    await tester.tap(find.text('Start using Athan'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
 
