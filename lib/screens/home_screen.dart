@@ -91,6 +91,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
+      // The ticker may have been paused while the app was in the background,
+      // so refresh the clock before rebuilding the countdown.
+      widget.controller.refreshClock();
       // Refresh the rolling notification window and pick up permission
       // changes made in the system settings.
       unawaited(widget.controller.syncNotifications());

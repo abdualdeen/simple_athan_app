@@ -73,6 +73,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     if (_notificationsEnabled) _OnboardingStep.sound,
     _OnboardingStep.location,
     _OnboardingStep.theme,
+    _OnboardingStep.qibla,
   ];
 
   void _next() {
@@ -210,11 +211,21 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           themeController: widget.themeController,
           onContinue: _next,
         );
+      case _OnboardingStep.qibla:
+        return _QiblaStep(onFinish: _next);
     }
   }
 }
 
-enum _OnboardingStep { welcome, notifications, alarms, sound, location, theme }
+enum _OnboardingStep {
+  welcome,
+  notifications,
+  alarms,
+  sound,
+  location,
+  theme,
+  qibla,
+}
 
 /// Icon, title and description shared by the intro steps.
 class _StepHeader extends StatelessWidget {
@@ -861,6 +872,306 @@ class _SwatchDot extends StatelessWidget {
         border: bordered
             ? Border.all(color: context.palette.inkMuted.withValues(alpha: 0.3))
             : null,
+      ),
+    );
+  }
+}
+
+/// Shows where the Qibla screen lives: the menu button in the home header,
+/// then the Qibla Direction item in the drawer.
+class _QiblaStep extends StatelessWidget {
+  const _QiblaStep({required this.onFinish});
+
+  final VoidCallback onFinish;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppPalette palette = context.palette;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        const _StepHeader(
+          icon: Icons.explore_outlined,
+          title: 'Find the Qibla',
+          description:
+              'Tap the menu button in the top-right corner, then choose '
+              'Qibla Direction.',
+        ),
+        const SizedBox(height: 20),
+        Flexible(
+          child: SingleChildScrollView(
+            child: Column(
+              children: <Widget>[
+                const _MenuButtonHint(),
+                const SizedBox(height: 6),
+                Icon(
+                  Icons.keyboard_arrow_down_rounded,
+                  color: palette.primary,
+                  size: 28,
+                ),
+                const SizedBox(height: 6),
+                const _DrawerHint(),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        FilledButton(
+          onPressed: onFinish,
+          style: FilledButton.styleFrom(
+            backgroundColor: palette.primary,
+            foregroundColor: palette.onPrimary,
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+            ),
+          ),
+          child: const Text('Start using Athan'),
+        ),
+      ],
+    );
+  }
+}
+
+/// A miniature home header with the menu button highlighted.
+class _MenuButtonHint extends StatelessWidget {
+  const _MenuButtonHint();
+
+  @override
+  Widget build(BuildContext context) {
+    final AppPalette palette = context.palette;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: palette.headerGradient,
+        ),
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Row(
+        children: <Widget>[
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+              color: palette.onPrimary.withValues(alpha: 0.14),
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Icon(
+                  Icons.location_on_outlined,
+                  size: 14,
+                  color: palette.onPrimary,
+                ),
+                const SizedBox(width: 4),
+                Text(
+                  'Your location',
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                    color: palette.onPrimary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const Spacer(),
+          Stack(
+            clipBehavior: Clip.none,
+            children: <Widget>[
+              Container(
+                width: 46,
+                height: 46,
+                decoration: BoxDecoration(
+                  color: palette.onPrimary.withValues(alpha: 0.16),
+                  shape: BoxShape.circle,
+                  border: Border.all(color: palette.accent, width: 2),
+                  boxShadow: <BoxShadow>[
+                    BoxShadow(
+                      color: palette.accent.withValues(alpha: 0.35),
+                      blurRadius: 12,
+                      spreadRadius: 2,
+                    ),
+                  ],
+                ),
+                child: Icon(
+                  Icons.menu_rounded,
+                  color: palette.onPrimary,
+                  size: 24,
+                ),
+              ),
+              const Positioned(
+                top: -4,
+                right: -4,
+                child: _StepBadge(number: 1),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// A miniature drawer with the Qibla Direction item highlighted.
+class _DrawerHint extends StatelessWidget {
+  const _DrawerHint();
+
+  @override
+  Widget build(BuildContext context) {
+    final AppPalette palette = context.palette;
+    return Container(
+      decoration: BoxDecoration(
+        color: palette.surface,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: palette.primary.withValues(alpha: 0.12)),
+        boxShadow: <BoxShadow>[
+          BoxShadow(
+            color: palette.primary.withValues(alpha: 0.08),
+            blurRadius: 16,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Column(
+        children: <Widget>[
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: <Color>[palette.primarySoft, palette.primaryDeep],
+              ),
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(18),
+              ),
+            ),
+            child: Row(
+              children: <Widget>[
+                Icon(
+                  Icons.nightlight_round,
+                  color: palette.accentSoft,
+                  size: 18,
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  'Athan',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: palette.onPrimary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(8),
+            child: Column(
+              children: const <Widget>[
+                _DrawerHintRow(icon: Icons.home_rounded, label: 'Home'),
+                _DrawerHintRow(
+                  icon: Icons.explore_outlined,
+                  label: 'Qibla Direction',
+                  highlighted: true,
+                  badge: 2,
+                ),
+                _DrawerHintRow(
+                  icon: Icons.settings_outlined,
+                  label: 'Settings',
+                ),
+                _DrawerHintRow(
+                  icon: Icons.info_outline_rounded,
+                  label: 'About',
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DrawerHintRow extends StatelessWidget {
+  const _DrawerHintRow({
+    required this.icon,
+    required this.label,
+    this.highlighted = false,
+    this.badge,
+  });
+
+  final IconData icon;
+  final String label;
+  final bool highlighted;
+  final int? badge;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppPalette palette = context.palette;
+    return Container(
+      margin: const EdgeInsets.only(bottom: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: highlighted
+            ? palette.primary.withValues(alpha: 0.1)
+            : Colors.transparent,
+        borderRadius: BorderRadius.circular(12),
+        border: highlighted
+            ? Border.all(color: palette.primary.withValues(alpha: 0.25))
+            : null,
+      ),
+      child: Row(
+        children: <Widget>[
+          Icon(
+            icon,
+            size: 18,
+            color: highlighted ? palette.primary : palette.inkMuted,
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              label,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: highlighted ? FontWeight.w700 : FontWeight.w500,
+                color: highlighted ? palette.primary : palette.ink,
+              ),
+            ),
+          ),
+          if (badge != null) _StepBadge(number: badge!),
+        ],
+      ),
+    );
+  }
+}
+
+class _StepBadge extends StatelessWidget {
+  const _StepBadge({required this.number});
+
+  final int number;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppPalette palette = context.palette;
+    return Container(
+      width: 20,
+      height: 20,
+      decoration: BoxDecoration(color: palette.accent, shape: BoxShape.circle),
+      child: Center(
+        child: Text(
+          '$number',
+          style: TextStyle(
+            fontSize: 11,
+            fontWeight: FontWeight.w800,
+            color: palette.primaryDeep,
+          ),
+        ),
       ),
     );
   }

@@ -56,16 +56,16 @@ class AppDrawer extends StatelessWidget {
                   onTap: () => Navigator.of(context).pop(),
                 ),
                 _DrawerItem(
-                  icon: Icons.settings_outlined,
-                  label: 'Settings',
-                  comingSoon: false,
-                  onTap: () => _openSettings(context),
-                ),
-                _DrawerItem(
                   icon: Icons.explore_outlined,
                   label: 'Qibla Direction',
                   comingSoon: false,
                   onTap: () => _openQibla(context),
+                ),
+                _DrawerItem(
+                  icon: Icons.settings_outlined,
+                  label: 'Settings',
+                  comingSoon: false,
+                  onTap: () => _openSettings(context),
                 ),
                 _DrawerItem(
                   icon: Icons.info_outline_rounded,
