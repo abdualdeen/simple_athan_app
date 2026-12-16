@@ -1,3 +1,18 @@
+// Simply Athan - prayer times and Qibla app.
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
 package com.waheddev.athan_app
 
 import android.media.MediaPlayer
@@ -9,6 +24,7 @@ import io.flutter.plugin.common.MethodChannel
 class MainActivity : FlutterActivity() {
     private var player: MediaPlayer? = null
     private var channel: MethodChannel? = null
+    private var locationChannel: LocationChannel? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -30,10 +46,24 @@ class MainActivity : FlutterActivity() {
                 }
             }
         }
+        locationChannel = LocationChannel(this).also {
+            it.register(flutterEngine.dartExecutor.binaryMessenger)
+        }
         PrayerTimesWidgetProviderChannel.register(
             flutterEngine.dartExecutor.binaryMessenger,
             this
         )
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray,
+    ) {
+        if (locationChannel?.onRequestPermissionsResult(requestCode, grantResults) == true) {
+            return
+        }
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
     }
 
     private fun play(soundName: String?) {
@@ -69,6 +99,8 @@ class MainActivity : FlutterActivity() {
 
     override fun onDestroy() {
         stopPlayback()
+        locationChannel?.dispose()
+        locationChannel = null
         channel = null
         super.onDestroy()
     }
