@@ -1,0 +1,36 @@
+<p>Simply Athan is a private, open-source prayer times and Qibla app for Android. It calculates the five daily prayers on your device, reminds you with an athan notification when each prayer is due, and points the way to the Qibla with a compass.</p>
+
+<p><b>Prayer times</b></p>
+<ul>
+<li>Calculated on device with adhan_dart.</li>
+<li>Choose from calculation methods including Muslim World League, Moonsighting Committee, ISNA, Egyptian General Authority, Karachi, Umm al-Qura, Dubai, Qatar, Kuwait, and Singapore.</li>
+<li>Standard or Hanafi Asr.</li>
+</ul>
+
+<p><b>Athan reminders</b></p>
+<ul>
+<li>Exact-scheduled notifications for each prayer, restored after a device restart.</li>
+<li>Choose the system notification sound or a bundled athan recording (Makkah - Ali Mullah, Madina - Muhammad Qassas).</li>
+<li>Mute any prayers you do not want to hear.</li>
+</ul>
+
+<p><b>Qibla compass</b></p>
+<ul>
+<li>Shows the bearing to the Qibla from your current location.</li>
+</ul>
+
+<p><b>Flexible locations</b></p>
+<ul>
+<li>Use the device location automatically, or search for a place by name or coordinates.</li>
+<li>Save up to two locations and switch between them.</li>
+</ul>
+
+<p><b>Themes</b></p>
+<ul>
+<li>Emerald, Dark, Olive, Sakura, and Night Sky, with dark variants and an automatic night theme.</li>
+</ul>
+
+<p><b>Privacy</b></p>
+<p>Simply Athan has no accounts, no advertising, no analytics, and no trackers. Everything it knows about you stays on your device. Location is used only while the app is open, and place names are looked up with your device's built-in geocoding service. The app does not bundle Google Play Services libraries.</p>
+
+<p>Simply Athan is free software released under the GNU General Public License v3.0. The full source code is available at https://github.com/abdualdeen/simple_athan_app</p>

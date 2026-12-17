@@ -1,0 +1,5 @@
+Simply Athan 0.7.0-beta:
+- Added an onboarding screen that shows where to find the Qibla.
+- Reordered the app drawer.
+- Fixed the next-prayer countdown pill not updating when the time reached zero.
+- Updated app metadata and screenshots.

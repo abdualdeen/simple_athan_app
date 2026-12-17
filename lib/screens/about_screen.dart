@@ -120,7 +120,7 @@ class AboutScreen extends StatelessWidget {
                   role: 'Prayer time calculation',
                 ),
                 const _PackageRow(
-                  name: 'geolocator',
+                  name: 'Android LocationManager',
                   role: 'Location & position',
                 ),
                 const _PackageRow(name: 'geocoding', role: 'Place name lookup'),

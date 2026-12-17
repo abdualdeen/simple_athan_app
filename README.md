@@ -64,7 +64,7 @@ flutter build apk --release         # APK for sideloading / F-Droid style distri
 ```
 
 Release builds are signed with an upload keystore described by
-`android/key.properties`:
+`android/key.properties` when that file is present:
 
 ```properties
 storePassword=...
@@ -81,10 +81,10 @@ keytool -genkey -v -keystore upload-keystore.jks -keyalg RSA \
 ```
 
 `key.properties` and any `*.jks`/`*.keystore` files are gitignored — never
-commit them, and keep a backup of the keystore somewhere safe. Release builds
-require `key.properties` to be present; without it, signing fails (for local
-release testing you can temporarily switch `signingConfig` to the debug key in
-`android/app/build.gradle.kts`). See the
+commit them, and keep a backup of the keystore somewhere safe. When
+`key.properties` is absent (for example on F-Droid's build server), release
+builds fall back to the debug signing config and F-Droid re-signs the APK with
+its own key. See the
 [Flutter Android signing guide](https://docs.flutter.dev/deployment/android#signing-the-app)
 for details.
 
@@ -92,6 +92,16 @@ Release builds enable R8 minification and resource shrinking. The notification
 icon and bundled athan sounds are looked up by resource name at runtime, so
 they are pinned in `android/app/src/main/res/raw/keep.xml` — if you add more
 runtime-resolved resources, list them there.
+
+## F-Droid
+
+F-Droid store metadata lives in `fastlane/metadata/android/en-US/` (title,
+short and full descriptions, icon, feature graphic, phone screenshots, and
+per-version changelogs). The app uses Android's platform `LocationManager` and
+`Geocoder` APIs instead of Google Play Services, so the Android build has no
+proprietary GMS dependencies. Release commits should be tagged with the
+version from `pubspec.yaml` (for example `v0.7.0-beta+5`) so F-Droid's update
+checker can find them.
 
 ## Project layout
 
@@ -104,6 +114,7 @@ lib/
   theme/         palettes and theming
   widgets/       shared UI components
 android/         Android host project (manifest, icons, signing)
+fastlane/        F-Droid / Fastlane store metadata
 ```
 
 ## License
