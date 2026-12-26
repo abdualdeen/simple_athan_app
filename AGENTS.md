@@ -11,8 +11,8 @@ compass. There are no accounts, ads, analytics, or trackers; all user data
 stays on the device. See `README.md` and `PRIVACY.md`.
 
 - License: GPL-3.0 (`LICENSE`). Every Dart file in `lib/` and `test/` must
-  carry the GPL header.
-- Version: `version:` in `pubspec.yaml` (currently `0.6.6-beta+4`).
+  carry the GPL header. Bundled athan recordings are public domain (`NOTICE`).
+- Version: `version:` in `pubspec.yaml` (currently `0.8.3-beta+8`).
 - Dart SDK: `^3.13.5`. CI pins Flutter `3.47.9` stable.
 - Android application id: `com.waheddev.athan_app`; minimum API level 24.
 - Android is the primary and fully supported target. The repo also contains
@@ -129,10 +129,11 @@ Keys are private constants in `lib/services/settings_store.dart`. It stores:
   the channel.
 - **F-Droid metadata.** Store metadata lives in
   `fastlane/metadata/android/en-US/`. Release commits need a version tag
-  matching `pubspec.yaml` (for example `v0.7.0-beta+5`). The Android build must
-  stay free of GMS/proprietary dependencies; release builds fall back to debug
-  signing when `android/key.properties` is absent so F-Droid can build and
-  re-sign the APK.
+  matching `pubspec.yaml` (for example `v0.8.3-beta+8`) and a changelog file
+  named after the versionCode (`changelogs/<versionCode>.txt`, max 500 chars).
+  The Android build must stay free of GMS/proprietary dependencies; release
+  builds fall back to debug signing when `android/key.properties` is absent so
+  F-Droid can build and re-sign the APK.
 - **R8/resource shrinking.** Release builds enable minification and resource
   shrinking. Resources resolved by name at runtime (notification icon, adhan
   raw sounds) must be listed in `android/app/src/main/res/raw/keep.xml`.
@@ -232,6 +233,11 @@ Notes:
 - F-Droid builds from a tagged commit using `flutter build apk --release` and
   re-signs the APK. Keep `pubspec.lock` committed and up to date, and keep the
   Fastlane metadata in the tagged release commit.
+- Before tagging a release, check whether `version:` in `pubspec.yaml` has
+  changed. If the version or build number changed, add or update
+  `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` (the filename
+  must match the `+N` build number, max 500 chars) and include it in the
+  tagged commit.
 - Local release builds need `android/key.properties` with `storePassword`,
   `keyPassword`, `keyAlias`, and `storeFile`. Never commit it, `*.jks`, or
   `*.keystore` files.

@@ -1,0 +1,2 @@
+Simply Athan 0.8.1-beta:
+- Version bump and release metadata update.

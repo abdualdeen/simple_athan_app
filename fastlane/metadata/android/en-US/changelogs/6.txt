@@ -1,0 +1,4 @@
+Simply Athan 0.8.0-beta:
+- Switched device location to Android's LocationManager, with no Google Play Services dependency.
+- Added F-Droid metadata, icon, feature graphic, and screenshots.
+- Updated location handling and app metadata.

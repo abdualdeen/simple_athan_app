@@ -33,4 +33,4 @@
 <p><b>Privacy</b></p>
 <p>Simply Athan has no accounts, no advertising, no analytics, and no trackers. Everything it knows about you stays on your device. Location is used only while the app is open, and place names are looked up with your device's built-in geocoding service. The app does not bundle Google Play Services libraries.</p>
 
-<p>Simply Athan is free software released under the GNU General Public License v3.0. The full source code is available at https://github.com/abdualdeen/simple_athan_app</p>
+<p>Simply Athan is free software released under the GNU General Public License v3.0. The bundled athan recordings are in the public domain. The full source code is available at https://github.com/abdualdeen/simple_athan_app</p>

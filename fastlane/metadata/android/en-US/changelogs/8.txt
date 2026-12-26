@@ -1,0 +1,4 @@
+Simply Athan 0.8.3-beta:
+- Updated Flutter and package dependencies.
+- Updated Android Gradle Plugin, Kotlin, and Gradle.
+- Internal cleanup and documentation updates.
