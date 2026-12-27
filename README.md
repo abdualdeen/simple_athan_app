@@ -121,3 +121,5 @@ fastlane/        F-Droid / Fastlane store metadata
 
 Simply Athan is free software released under the
 [GNU General Public License v3.0](LICENSE).
+
+The bundled athan recordings are in the public domain; see [NOTICE](NOTICE).

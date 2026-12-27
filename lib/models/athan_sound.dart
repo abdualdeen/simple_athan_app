@@ -15,6 +15,7 @@
 
 /// The adhan sounds bundled with the app.
 ///
+/// The bundled recordings are in the public domain; see `NOTICE`.
 /// Labels mirror the file names found in `lib/sounds`.
 enum AthanSound {
   /// The notification sound chosen by the operating system.

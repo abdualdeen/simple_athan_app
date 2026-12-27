@@ -1,0 +1,5 @@
+Simply Athan 0.8.5-beta:
+- Migrated to the new material_ui package.
+- Disabled Android auto-backup for privacy.
+- Added public-domain license notice for the bundled athan recordings.
+- Updated F-Droid metadata and changelogs.
