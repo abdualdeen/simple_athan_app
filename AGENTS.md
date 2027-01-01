@@ -129,8 +129,13 @@ Keys are private constants in `lib/services/settings_store.dart`. It stores:
   the channel.
 - **F-Droid metadata.** Store metadata lives in
   `fastlane/metadata/android/en-US/`. Release commits need a version tag
-  matching `pubspec.yaml` (for example `v0.8.3-beta+8`) and a changelog file
-  named after the versionCode (`changelogs/<versionCode>.txt`, max 500 chars).
+  matching `pubspec.yaml` (for example `v0.8.5-beta+9`). F-Droid builds three
+  split APKs (`--split-per-abi`), so Flutter adds `1000 * ABI_VERSION` to the
+  build number: armeabi-v7a is `1000 + N`, arm64-v8a is `2000 + N`, x86_64 is
+  `4000 + N` (for `+9`: 1009, 2009, 4009). Changelog files are named after
+  those versionCodes (`changelogs/<versionCode>.txt`, max 500 chars), so a
+  release needs one for each split (F-Droid reads `4009.txt` for the app's
+  current "what's new" and the per-build files for each version).
   The Android build must stay free of GMS/proprietary dependencies; release
   builds fall back to debug signing when `android/key.properties` is absent so
   F-Droid can build and re-sign the APK.
@@ -229,16 +234,19 @@ Notes:
 
 - `.github/workflows/release.yml` runs on pushes to `master` and on manual
   dispatch. It extracts the version from `pubspec.yaml`, skips if the tag
-  already exists, restores signing secrets, runs `flutter test`, builds a
-  release APK, renames it, and creates a GitHub release.
+  already exists, restores signing secrets, runs `flutter test`, builds the
+  same three split APKs F-Droid builds (`flutter build apk --release
+--split-per-abi`), renames them to
+  `simple_athan-<tag>-<abi>.apk`, and creates a GitHub release with all three.
 - F-Droid builds from a tagged commit using `flutter build apk --release` and
   re-signs the APK. Keep `pubspec.lock` committed and up to date, and keep the
   Fastlane metadata in the tagged release commit.
 - Before tagging a release, check whether `version:` in `pubspec.yaml` has
-  changed. If the version or build number changed, add or update
-  `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` (the filename
-  must match the `+N` build number, max 500 chars) and include it in the
-  tagged commit.
+  changed. If the version or build number changed, add or update the
+  changelog files for all three split APKs in
+  `fastlane/metadata/android/en-US/changelogs/`: `1000+N.txt`, `2000+N.txt`,
+  and `4000+N.txt` (for `+9`: `1009.txt`, `2009.txt`, `4009.txt`; max 500
+  chars each) and include them in the tagged commit.
 - Local release builds need `android/key.properties` with `storePassword`,
   `keyPassword`, `keyAlias`, and `storeFile`. Never commit it, `*.jks`, or
   `*.keystore` files.

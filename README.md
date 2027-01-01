@@ -59,9 +59,15 @@ verifies them and `scripts/add_license_headers.sh` adds missing ones.
 ## Building a release
 
 ```sh
-flutter build appbundle --release   # Android App Bundle for Google Play
-flutter build apk --release         # APK for sideloading / F-Droid style distribution
+flutter build appbundle --release        # Android App Bundle for Google Play
+flutter build apk --release --split-per-abi   # split APKs for sideloading / F-Droid
 ```
+
+`--split-per-abi` produces one APK per ABI (`app-armeabi-v7a-release.apk`,
+`app-arm64-v8a-release.apk`, `app-x86_64-release.apk`), the same three APKs
+F-Droid builds. Flutter offsets the version code per ABI, so with a build
+number of `+N` the APKs get version codes `1000 + N` (armeabi-v7a),
+`2000 + N` (arm64-v8a), and `4000 + N` (x86_64) — for `+9`: 1009, 2009, 4009.
 
 Release builds are signed with an upload keystore described by
 `android/key.properties` when that file is present:
@@ -97,7 +103,8 @@ runtime-resolved resources, list them there.
 
 F-Droid store metadata lives in `fastlane/metadata/android/en-US/` (title,
 short and full descriptions, icon, feature graphic, phone screenshots, and
-per-version changelogs). The app uses Android's platform `LocationManager` and
+per-version changelogs named after each split APK's version code, e.g.
+`1009.txt`, `2009.txt`, `4009.txt` for `+9`). The app uses Android's platform `LocationManager` and
 `Geocoder` APIs instead of Google Play Services, so the Android build has no
 proprietary GMS dependencies. Release commits should be tagged with the
 version from `pubspec.yaml` (for example `v0.7.0-beta+5`) so F-Droid's update
