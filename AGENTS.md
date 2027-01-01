@@ -137,9 +137,10 @@ Keys are private constants in `lib/services/settings_store.dart`. It stores:
 - **R8/resource shrinking.** Release builds enable minification and resource
   shrinking. Resources resolved by name at runtime (notification icon, adhan
   raw sounds) must be listed in `android/app/src/main/res/raw/keep.xml`.
-- **Gradle memory.** `android/gradle.properties` keeps the Gradle heap small
-  enough for F-Droid's build server (2 GB default VM). Do not raise it to 8 GB
-  without checking F-Droid compatibility.
+- **Gradle memory.** `android/gradle.properties` keeps the Gradle heap and
+  metaspace within F-Droid's build server (2 GB default VM). R8 needs enough
+  metaspace; do not lower `MaxMetaspaceSize` below 640M. Do not raise the heap
+  to 8 GB without checking F-Droid compatibility.
 - **ThemeData is cached.** `AppTheme.forChoice` caches one `ThemeData` per
   choice because the controller notifies every second; creating a new
   `ThemeData` each tick would rebuild the whole tree.
