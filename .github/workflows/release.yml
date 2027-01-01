@@ -19,7 +19,10 @@ jobs:
         run: |
           VERSION=$(sed -n 's/^version:[[:space:]]*//p' pubspec.yaml | head -n1 | tr -d '\r')
           VERSION_NAME="${VERSION%%+*}"
-          TAG="v${VERSION}"
+          # Tag with the version name only (no build number) so the F-Droid
+          # metadata's per-build binary URLs can use %v to point at the
+          # matching release assets.
+          TAG="v${VERSION_NAME}"
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "version_name=${VERSION_NAME}" >> "$GITHUB_OUTPUT"
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
@@ -60,14 +63,14 @@ jobs:
         if: steps.version.outputs.exists == 'false'
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: "17"
 
       - uses: subosito/flutter-action@v2
         if: steps.version.outputs.exists == 'false'
         with:
           # Pin to the Flutter version used locally so CI matches.
           # Update this together with your local Flutter install.
-          flutter-version: '3.50.3'
+          flutter-version: "3.50.3"
           cache: true
 
       - name: Cache Gradle
@@ -84,15 +87,21 @@ jobs:
         if: steps.version.outputs.exists == 'false'
         run: flutter test
 
-      - name: Build release APK
+      # F-Droid builds the same three split APKs (see the fdroiddata metadata),
+      # so the GitHub release ships the same ABI splits and version codes:
+      # armeabi-v7a -> 1000 + build number, arm64-v8a -> 2000 + build number,
+      # x86_64 -> 4000 + build number.
+      - name: Build release APKs
         if: steps.version.outputs.exists == 'false'
-        run: flutter build apk --release
+        run: flutter build apk --release --split-per-abi
 
-      - name: Rename APK
+      - name: Rename APKs
         if: steps.version.outputs.exists == 'false'
         run: |
-          mv build/app/outputs/flutter-apk/app-release.apk \
-            "simple_athan-${{ steps.version.outputs.tag }}.apk"
+          for abi in armeabi-v7a arm64-v8a x86_64; do
+            mv "build/app/outputs/flutter-apk/app-${abi}-release.apk" \
+              "simple_athan-${{ steps.version.outputs.tag }}-${abi}.apk"
+          done
 
       - name: Create GitHub release
         if: steps.version.outputs.exists == 'false'
@@ -100,6 +109,9 @@ jobs:
         with:
           tag_name: ${{ steps.version.outputs.tag }}
           name: ${{ steps.version.outputs.tag }}
-          files: simple_athan-${{ steps.version.outputs.tag }}.apk
+          files: |
+            simple_athan-${{ steps.version.outputs.tag }}-armeabi-v7a.apk
+            simple_athan-${{ steps.version.outputs.tag }}-arm64-v8a.apk
+            simple_athan-${{ steps.version.outputs.tag }}-x86_64.apk
           prerelease: ${{ steps.version.outputs.prerelease }}
           generate_release_notes: true
