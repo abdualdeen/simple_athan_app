@@ -139,7 +139,9 @@ Keys are private constants in `lib/services/settings_store.dart`. It stores:
   current "what's new" and the per-build files for each version).
   The Android build must stay free of GMS/proprietary dependencies; release
   builds fall back to debug signing when `android/key.properties` is absent so
-  F-Droid can build and re-sign the APK.
+  F-Droid can build and re-sign the APK. The fdroiddata metadata pins the
+  upload key with `AllowedAPKSigningKeys` (SHA-256 fingerprint of the release
+  APK signing certificate, from `apksigner verify --print-certs`).
 - **R8/resource shrinking.** Release builds enable minification and resource
   shrinking. Resources resolved by name at runtime (notification icon, adhan
   raw sounds) must be listed in `android/app/src/main/res/raw/keep.xml`.
