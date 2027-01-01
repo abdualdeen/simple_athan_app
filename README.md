@@ -35,7 +35,7 @@ trackers — everything it knows about you stays on your device. See
 ## Getting started
 
 You need a recent stable [Flutter SDK](https://docs.flutter.dev/get-started/install)
-(the project targets Dart `^3.13.5`) with the Android toolchain installed —
+(the project targets Dart `^3.14.0`) with the Android toolchain installed —
 run `flutter doctor` to check your setup. Android is the primary target
 (minimum API level 24).
 

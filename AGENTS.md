@@ -13,7 +13,7 @@ stays on the device. See `README.md` and `PRIVACY.md`.
 - License: GPL-3.0 (`LICENSE`). Every Dart file in `lib/` and `test/` must
   carry the GPL header. Bundled athan recordings are public domain (`NOTICE`).
 - Version: `version:` in `pubspec.yaml` (currently `0.8.5-beta+9`).
-- Dart SDK: `^3.13.5`. CI pins Flutter `3.47.9` stable.
+- Dart SDK: `^3.14.0`. CI pins Flutter `3.50.3` stable.
 - Android application id: `com.waheddev.athan_app`; minimum API level 24.
 - Android is the primary and fully supported target. The repo also contains
   iOS, macOS, Linux, Windows, and web host projects, but home-screen widgets
