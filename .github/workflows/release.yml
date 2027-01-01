@@ -19,7 +19,10 @@ jobs:
         run: |
           VERSION=$(sed -n 's/^version:[[:space:]]*//p' pubspec.yaml | head -n1 | tr -d '\r')
           VERSION_NAME="${VERSION%%+*}"
-          TAG="v${VERSION}"
+          # Tag with the version name only (no build number) so the F-Droid
+          # metadata's per-build binary URLs can use %v to point at the
+          # matching release assets.
+          TAG="v${VERSION_NAME}"
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "version_name=${VERSION_NAME}" >> "$GITHUB_OUTPUT"
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"

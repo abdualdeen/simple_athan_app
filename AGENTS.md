@@ -129,7 +129,8 @@ Keys are private constants in `lib/services/settings_store.dart`. It stores:
   the channel.
 - **F-Droid metadata.** Store metadata lives in
   `fastlane/metadata/android/en-US/`. Release commits need a version tag
-  matching `pubspec.yaml` (for example `v0.8.5-beta+9`). F-Droid builds three
+  matching the version name in `pubspec.yaml` (for example `v0.8.5-beta`,
+  without the `+N` build number). F-Droid builds three
   split APKs (`--split-per-abi`), so Flutter adds `1000 * ABI_VERSION` to the
   build number: armeabi-v7a is `1000 + N`, arm64-v8a is `2000 + N`, x86_64 is
   `4000 + N` (for `+9`: 1009, 2009, 4009). Changelog files are named after
@@ -237,10 +238,20 @@ Notes:
   already exists, restores signing secrets, runs `flutter test`, builds the
   same three split APKs F-Droid builds (`flutter build apk --release
 --split-per-abi`), renames them to
-  `simple_athan-<tag>-<abi>.apk`, and creates a GitHub release with all three.
-- F-Droid builds from a tagged commit using `flutter build apk --release` and
-  re-signs the APK. Keep `pubspec.lock` committed and up to date, and keep the
-  Fastlane metadata in the tagged release commit.
+  `simple_athan-v<versionName>-<abi>.apk`, and creates a GitHub release tagged
+  `v<versionName>` (for example `v0.8.5-beta`) with all three. Because the tag
+  is the version name, bump the version name for each release; changing only
+  the `+N` build number is skipped as an existing tag.
+- F-Droid builds from a tagged commit using `flutter build apk --release
+--split-per-abi` (one build entry per ABI) and re-signs the APKs. Keep
+  `pubspec.lock` committed and up to date, and keep the Fastlane metadata in
+  the tagged release commit.
+- Each split build entry in the fdroiddata metadata has a per-build `binary:`
+  URL pointing at the matching GitHub release asset, using `%v` for the
+  version name (for example
+  `.../releases/download/v%v/simple_athan-v%v-armeabi-v7a.apk`). Do not use
+  `%c` for the tag: fdroidserver expands `%c` to the build's `versionCode`
+  (1009/2009/4009), not the pubspec build number.
 - Before tagging a release, check whether `version:` in `pubspec.yaml` has
   changed. If the version or build number changed, add or update the
   changelog files for all three split APKs in

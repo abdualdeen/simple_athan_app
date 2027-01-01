@@ -68,6 +68,9 @@ flutter build apk --release --split-per-abi   # split APKs for sideloading / F-D
 F-Droid builds. Flutter offsets the version code per ABI, so with a build
 number of `+N` the APKs get version codes `1000 + N` (armeabi-v7a),
 `2000 + N` (arm64-v8a), and `4000 + N` (x86_64) — for `+9`: 1009, 2009, 4009.
+The GitHub release workflow tags releases with the version name
+(`v<versionName>`, e.g. `v0.8.5-beta`) and uploads
+`simple_athan-v<versionName>-<abi>.apk` for each ABI.
 
 Release builds are signed with an upload keystore described by
 `android/key.properties` when that file is present:
@@ -107,8 +110,8 @@ per-version changelogs named after each split APK's version code, e.g.
 `1009.txt`, `2009.txt`, `4009.txt` for `+9`). The app uses Android's platform `LocationManager` and
 `Geocoder` APIs instead of Google Play Services, so the Android build has no
 proprietary GMS dependencies. Release commits should be tagged with the
-version from `pubspec.yaml` (for example `v0.7.0-beta+5`) so F-Droid's update
-checker can find them.
+version name from `pubspec.yaml` (for example `v0.8.5-beta`, without the `+N`
+build number) so F-Droid's update checker can find them.
 
 ## Project layout
 
