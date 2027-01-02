@@ -66,6 +66,12 @@ class HijriDate {
     return _fromJulianDay(julianDay);
   }
 
+  /// The Gregorian date (at local midnight) this Hijri date falls on.
+  DateTime toDateTime() {
+    final int julianDay = _hijriToJulianDay(year, month, day);
+    return _gregorianFromJulianDay(julianDay);
+  }
+
   String get monthName => monthNames[month - 1];
 
   String get monthNameArabic => monthNamesArabic[month - 1];
@@ -84,6 +90,29 @@ class HijriDate {
         (y / 100).floor() +
         (y / 400).floor() -
         32045;
+  }
+
+  static int _hijriToJulianDay(int year, int month, int day) {
+    return ((11 * year + 3) / 30).floor() +
+        354 * year +
+        30 * month -
+        ((month - 1) / 2).floor() +
+        day +
+        1948440 -
+        385;
+  }
+
+  static DateTime _gregorianFromJulianDay(int julianDay) {
+    final int a = julianDay + 32044;
+    final int b = ((4 * a + 3) / 146097).floor();
+    final int c = a - ((146097 * b) / 4).floor();
+    final int d = ((4 * c + 3) / 1461).floor();
+    final int e = c - ((1461 * d) / 4).floor();
+    final int m = ((5 * e + 2) / 153).floor();
+    final int day = e - ((153 * m + 2) / 5).floor() + 1;
+    final int month = m + 3 - 12 * (m / 10).floor();
+    final int year = 100 * b + d - 4800 + (m / 10).floor();
+    return DateTime(year, month, day);
   }
 
   static HijriDate _fromJulianDay(int julianDay) {
