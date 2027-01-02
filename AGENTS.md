@@ -45,7 +45,8 @@ lib/
   controllers/       ChangeNotifier app state (prayer times, theme).
   models/            Immutable domain models (prayers, settings, locations,
                      sounds, schedules, notifications).
-  screens/           Home, Qibla, Settings, Onboarding, Manual location, About.
+  screens/           Home, Qibla, Islamic events, Settings, Onboarding,
+                     Manual location, About.
   services/          Interfaces + platform implementations for location,
                      geocoding, notifications, compass, storage, home widget,
                      sound preview.
@@ -159,6 +160,11 @@ Keys are private constants in `lib/services/settings_store.dart`. It stores:
   paused in the background.
 - **Auto night theme** flips at sunrise and Maghrib using
   `PrayerTimesController.isNight`.
+- **Islamic events use the tabular Hijri calendar.** `HijriDate` converts both
+  ways (`fromDateTime` and `toDateTime`). `lib/utils/islamic_events.dart`
+  resolves the fixed-month/day occasions (Eid, Ramadan, Ashura, etc.) for a
+  Hijri or Gregorian year; the screen is reachable from the app drawer. Dates
+  can differ from local moon-sighting by a day, which the screen notes.
 - **Two locations max.** `fromDevice` distinguishes a device-found location
   from a manually chosen one. Automatic refresh only updates the device slot,
   never a manual pick.

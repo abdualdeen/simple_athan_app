@@ -28,4 +28,26 @@ void main() {
       '24 Ramadan 1420 AH',
     );
   });
+
+  test('converts Hijri dates back to the Gregorian calendar', () {
+    expect(
+      const HijriDate(year: 1445, month: 9, day: 1).toDateTime(),
+      DateTime(2024, 3, 11),
+    );
+    expect(
+      const HijriDate(year: 1420, month: 9, day: 24).toDateTime(),
+      DateTime(2000, 1, 1),
+    );
+  });
+
+  test('round-trips Gregorian dates through the Hijri calendar', () {
+    for (final DateTime date in <DateTime>[
+      DateTime(2024, 3, 11),
+      DateTime(2026, 11, 1),
+      DateTime(2027, 1, 2),
+      DateTime(2030, 6, 15),
+    ]) {
+      expect(HijriDate.fromDateTime(date).toDateTime(), date);
+    }
+  });
 }

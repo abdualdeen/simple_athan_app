@@ -1295,6 +1295,7 @@ void main() {
     // Qibla step: the menu button and drawer are shown visually.
     expect(find.text('Find the Qibla'), findsOneWidget);
     expect(find.text('Qibla Direction'), findsOneWidget);
+    expect(find.text('Islamic Events'), findsOneWidget);
     await tester.tap(find.text('Start using Athan'));
     // The home screen shows the night sky scene, which animates forever, so
     // pumpAndSettle must not be used past this point.

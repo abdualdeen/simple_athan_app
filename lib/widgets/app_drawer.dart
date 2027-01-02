@@ -18,6 +18,7 @@ import 'package:material_ui/material_ui.dart';
 import '../controllers/prayer_times_controller.dart';
 import '../controllers/theme_controller.dart';
 import '../screens/about_screen.dart';
+import '../screens/islamic_events_screen.dart';
 import '../screens/qibla_screen.dart';
 import '../screens/settings_screen.dart';
 import '../theme/app_theme.dart';
@@ -62,6 +63,12 @@ class AppDrawer extends StatelessWidget {
                   onTap: () => _openQibla(context),
                 ),
                 _DrawerItem(
+                  icon: Icons.event_outlined,
+                  label: 'Islamic Events',
+                  comingSoon: false,
+                  onTap: () => _openIslamicEvents(context),
+                ),
+                _DrawerItem(
                   icon: Icons.settings_outlined,
                   label: 'Settings',
                   comingSoon: false,
@@ -104,6 +111,16 @@ class AppDrawer extends StatelessWidget {
     navigator.push(
       MaterialPageRoute<void>(
         builder: (BuildContext context) => QiblaScreen(controller: controller),
+      ),
+    );
+  }
+
+  void _openIslamicEvents(BuildContext context) {
+    final NavigatorState navigator = Navigator.of(context);
+    navigator.pop();
+    navigator.push(
+      MaterialPageRoute<void>(
+        builder: (BuildContext context) => const IslamicEventsScreen(),
       ),
     );
   }

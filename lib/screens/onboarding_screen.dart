@@ -1082,6 +1082,10 @@ class _DrawerHint extends StatelessWidget {
                   badge: 2,
                 ),
                 _DrawerHintRow(
+                  icon: Icons.event_outlined,
+                  label: 'Islamic Events',
+                ),
+                _DrawerHintRow(
                   icon: Icons.settings_outlined,
                   label: 'Settings',
                 ),
