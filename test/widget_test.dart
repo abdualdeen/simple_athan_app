@@ -482,6 +482,69 @@ void main() {
     controller.dispose();
   });
 
+  testWidgets('drawer opens the monthly prayer times table', (
+    WidgetTester tester,
+  ) async {
+    final result = await _createController();
+    final PrayerTimesController controller = result.controller;
+
+    await tester.pumpWidget(
+      AthanApp(controller: controller, themeController: result.themeController),
+    );
+    await tester.pump();
+
+    await tester.tap(find.byIcon(Icons.menu_rounded));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+
+    await tester.tap(find.text('Monthly Prayer Times'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(find.text('November 2026'), findsOneWidget);
+    expect(find.text('Date'), findsOneWidget);
+    expect(find.text('London, UK • Muslim World League'), findsOneWidget);
+    expect(find.text('1'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Next month'));
+    await tester.pump();
+    expect(find.text('December 2026'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
+    controller.dispose();
+  });
+
+  testWidgets('monthly prayer times table fits a narrow phone screen', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final result = await _createController();
+    final PrayerTimesController controller = result.controller;
+
+    await tester.pumpWidget(
+      AthanApp(controller: controller, themeController: result.themeController),
+    );
+    await tester.pump();
+
+    await tester.tap(find.byIcon(Icons.menu_rounded));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+
+    await tester.tap(find.text('Monthly Prayer Times'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(find.text('November 2026'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.pumpWidget(const SizedBox());
+    controller.dispose();
+  });
+
   testWidgets('muting a prayer removes its scheduled reminder', (
     WidgetTester tester,
   ) async {

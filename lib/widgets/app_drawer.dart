@@ -19,6 +19,7 @@ import '../controllers/prayer_times_controller.dart';
 import '../controllers/theme_controller.dart';
 import '../screens/about_screen.dart';
 import '../screens/islamic_events_screen.dart';
+import '../screens/monthly_prayer_times_screen.dart';
 import '../screens/qibla_screen.dart';
 import '../screens/settings_screen.dart';
 import '../theme/app_theme.dart';
@@ -69,6 +70,12 @@ class AppDrawer extends StatelessWidget {
                   onTap: () => _openIslamicEvents(context),
                 ),
                 _DrawerItem(
+                  icon: Icons.calendar_month_outlined,
+                  label: 'Monthly Prayer Times',
+                  comingSoon: false,
+                  onTap: () => _openMonthlyPrayerTimes(context),
+                ),
+                _DrawerItem(
                   icon: Icons.settings_outlined,
                   label: 'Settings',
                   comingSoon: false,
@@ -111,6 +118,17 @@ class AppDrawer extends StatelessWidget {
     navigator.push(
       MaterialPageRoute<void>(
         builder: (BuildContext context) => QiblaScreen(controller: controller),
+      ),
+    );
+  }
+
+  void _openMonthlyPrayerTimes(BuildContext context) {
+    final NavigatorState navigator = Navigator.of(context);
+    navigator.pop();
+    navigator.push(
+      MaterialPageRoute<void>(
+        builder: (BuildContext context) =>
+            MonthlyPrayerTimesScreen(controller: controller),
       ),
     );
   }

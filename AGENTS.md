@@ -45,8 +45,8 @@ lib/
   controllers/       ChangeNotifier app state (prayer times, theme).
   models/            Immutable domain models (prayers, settings, locations,
                      sounds, schedules, notifications).
-  screens/           Home, Qibla, Islamic events, Settings, Onboarding,
-                     Manual location, About.
+  screens/           Home, Qibla, Monthly prayer times, Islamic events,
+                     Settings, Onboarding, Manual location, About.
   services/          Interfaces + platform implementations for location,
                      geocoding, notifications, compass, storage, home widget,
                      sound preview.

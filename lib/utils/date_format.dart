@@ -38,9 +38,26 @@ const List<String> _months = <String>[
   'December',
 ];
 
+const List<String> _weekdaysShort = <String>[
+  'Mon',
+  'Tue',
+  'Wed',
+  'Thu',
+  'Fri',
+  'Sat',
+  'Sun',
+];
+
 /// e.g. `Saturday, 1 November 2026`.
 String formatGregorianDate(DateTime date) =>
     '${_weekdays[date.weekday - 1]}, ${date.day} ${_months[date.month - 1]} ${date.year}';
+
+/// e.g. `November 2026`.
+String formatMonthYear(DateTime date) =>
+    '${_months[date.month - 1]} ${date.year}';
+
+/// e.g. `Sat`.
+String formatShortWeekday(DateTime date) => _weekdaysShort[date.weekday - 1];
 
 /// e.g. `5:42 AM`.
 String formatClockTime(DateTime time) {

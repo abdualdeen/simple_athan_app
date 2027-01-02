@@ -1086,6 +1086,10 @@ class _DrawerHint extends StatelessWidget {
                   label: 'Islamic Events',
                 ),
                 _DrawerHintRow(
+                  icon: Icons.calendar_month_outlined,
+                  label: 'Monthly Prayer Times',
+                ),
+                _DrawerHintRow(
                   icon: Icons.settings_outlined,
                   label: 'Settings',
                 ),
